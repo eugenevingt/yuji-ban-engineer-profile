@@ -1,0 +1,4 @@
+/* トップ部分が画面1枚分の高さに固定され、下に大きな空白ができるのを防ぐ */
+#hero { min-height: auto !important; }
+/* 紹介文と経歴の間の余白を詰める */
+#about > .container > .row { padding-bottom: 0 !important; }

@@ -62,6 +62,8 @@ Menus:
 params:
   title: "Yuji Ban"
   description: Yuji Banのプロフィール
+  # static/style.css を読み込む（余白の調整）
+  customCSS: true
   # staticPath: ""  # The path to serve the static files from
   favicon: "/fav.png"
 
@@ -136,14 +138,14 @@ params:
     enable: true
     intro: "Hi, my name is"
     title: "坂　雄史"
-    subtitle: "WEBエンジニア／フリーランス"
-    content: "事業と技術を繋ぎ、チームを自走させるフルスタックエンジニア。"
+    subtitle: "FDE（Forward Deployed Engineer）／フリーランス"
+    content: "顧客のそばで課題を見つけ、使われるところまで届けるフルスタックエンジニア。"
     image: /images/hero.png
     bottomImage:
       enable: true
     # roundImage: true # Make hero image circular | default false
     button:
-      enable: true
+      enable: false
       name: "Resume"
       url: "#"
       download: true
@@ -159,68 +161,70 @@ params:
     title: "About Me"
     image: "/images/me.JPG"
     content: |-
-      バックエンドを軸にフロントエンドまで幅広くカバー。フルスタックに機動力高く開発をリードします。事業部との要件定義から、プロダクトの長期的な成長を見据えた設計・実装まで一気通貫での対応が可能です。
-      
-      スクラムマスターとしてチームビルディングにも精通。
-      エンジニアラダーL4相当（参考：[みてねのエンジニアリングラダー](https://team.mitene.us/engineering-ladder)）の技術力と組織貢献で、チームの出力を最大化します。
+      顧客に入り込んで課題を見つけ、現場への定着までを完遂するFDE（Forward Deployed Engineer）。打ち合わせやワークショップで拾った課題から、次に取り組むべき開発を自ら提案し、実現まで進めます。
+
+      サーバーサイド（Java / Kotlin / Go）を主軸に、フロントエンドまで一気通貫で対応。スクラムマスターとして、チームづくりにも携わってきました。
+      エンジニアリングラダーL4相当（参考：[みてねのエンジニアリングラダー](https://team.mitene.us/engineering-ladder)）。
     skills:
       enable: true
       title: "得意技術・領域:"
       items:
         - "Java/Kotlin"
         - "Spring"
-        - "Node"
         - "Go"
+        - "TypeScript/Node"
         - "Nuxt/Vue"
-        - "AWS"
-        - "Firebase"
         - "MySQL/Oracle/PostgreSQL"
-        - "memcached/fluentd"
-        - "Metabase"
+        - "Firebase"
+        - "AWS"
         - "Docker"
-        - "チームビルディング"
-        - "開発リード・事業部との折衝"
+        - "Claude Code/Codex"
+        - "顧客・事業部との要件整理"
+        - "開発リード・スクラム"
 
   # Experience
   experience:
     enable: true
     # title: "Custom Name"
     items:
+      - company: "InsightX"
+        companyUrl: "https://insightx.tech/"
+        jobs:
+          - name: "FDE（Forward Deployed Engineer）"
+            date: "2026 - present"
+            content: |-
+              ECサイトをパーソナライズするAIプラットフォーム「InsightX」の新規プロダクト「シェルフLP」を、立ち上げから顧客への導入・活用定着まで担当。
+              - 次に取り組むべき開発を自ら提案し、タスクの切り出しから実装まで推進
+              - 打ち合わせ、顧客訪問、ワークショップで要望を直接拾い、機能に落とし込んで実装
+
       - company: "Toiware"
         companyUrl: "https://toiware.co.jp/"
         jobs:
           - name: "フリーランスエンジニア・スクラムマスター"
-            date: "2024/12 - present"
-            content:  |-
-              自社サービスとして運営するコミュニティアプリ[butaiura](https://butaiura.fan/)の開発のほか、新規事業の立ち上げにも従事。
-              既存サービスの拡張に留まらず、スクラムの導入を始めとしたチームの管理体制の刷新、自社サービスに必須の機能の新規提案・導入なども実施。
+            date: "2024 - 2026"
+            content: |-
+              ファンコミュニティアプリ[butaiura](https://butaiura.fan/)の開発・運用を担当。
+              - クレジットカード決済の3Dセキュア導入など、課金まわりの改善
+              - コミュニティ追加時に必要な、入会用LP作成のテンプレート化
+              - スクラムへの移行、ポストモーテムの導入、ブランチ戦略の改定
 
       - company: "NewsPicks"
         companyUrl: "https://newspicks.com/"
         jobs:
           - name: "シニアエンジニア"
-            date: "2019/4 - 2023/12"
-            info:
-              content: 1プロジェクトの案件をリードするエンジニア。事業部との要件定義から運用工数・障害の少ない仕組みづくりまでを推進。
-            content: |
-              - 広告事業チームでシニアエンジニアとして複数のプロジェクトの責任者として活躍
-                - スクラムマスターとしてチームへのスクラム開発の導入・サポート
-                - 広告表示の頻度調整機構の開発
-                - アンケートの作成機能の開発 など
-              - 有料会員の体験向上をミッションとするチームで複数の開発を経験
-                - Apple/Google/クレジットカードを用いたサブスクリプションシステムの刷新
-                - 動画配信システムの運用の自動化
+            date: "2019 - 2023"
+            content: |-
+              - 広告事業で、新広告商品のWEB版対応やアンケート作成のセルフサービス化などを担当
+              - 有料会員向けに、課金導線の最適化や課金システムの改善、動画運用の自動化を担当
+              - スクラムマスターとして、チームへのスクラム導入と定着を推進
 
       - company: "東邦システムサイエンス"
         companyUrl: "https://www.tss.co.jp/"
-        jobs: 
-        - name: "ジュニアエンジニア"
-          date: "2016/4 - 2019/3"
-          content: |
-            SESをメインとする会社に新卒入社し、最初の配属から一貫してシンプレクス株式会社に常駐。
-            証券会社等に向けたFXプラットフォーム[Simplex FX](https://www.simplex.inc/solution/fx/)の運用・開発に従事。
-            Dealing Systemと言われる為替トレーダー向けのシステムの開発を行った。
-
+        jobs:
+          - name: "ジュニアエンジニア"
+            date: "2016 - 2019"
+            content: |-
+              シンプレクス株式会社に常駐し、証券会社等に向けたFXシステム[Simplex FX](https://www.simplex.inc/solution/fx/)を、顧客ごとの要望に合わせて改修・導入。
 
   # Education
   education:
@@ -260,7 +264,6 @@ params:
       # linkedin: https://linkedin.com
       # twitter: https://twitter.com
       # instagram: https://instagram.com
-      facebook: https://www.facebook.com/yuji.ban.14
 
   # List pages like blogs and posts
   listPages:
